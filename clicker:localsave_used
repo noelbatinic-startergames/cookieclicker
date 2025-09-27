@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Cookie Clicker XXL</title>
+  <style>
+    body {
+      background: #fdf6e3;
+      font-family: Comic Sans MS, sans-serif;
+      text-align: center;
+      color: brown;
+    }
+    h1 {
+      margin-top: 20px;
+    }
+    .upgradebuttons {
+      background: brown;
+      color: white;
+      margin: 5px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+    }
+    .upgradebuttons:hover {
+      background: darkred;
+      cursor: pointer;
+    }
+    #cookie {
+      cursor: pointer;
+      width: 200px;
+      margin: 20px;
+    }
+    #effect-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200px;
+      height: 200px;
+      pointer-events: none;
+    }
+    .effect {
+      position: absolute;
+      color: brown;
+      font-size: 20px;
+      animation: FloatUp 1s ease-out forwards;
+    }
+    @keyframes FloatUp {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-50px); }
+    }
+    .cookie-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .ascend {
+      background: red;
+      margin: 10px;
+      color: white;
+      cursor: pointer;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .resetscore {
+      color: white;
+      background: blue;
+      text-align: center;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 8px;
+      border: none;
+      padding: 8px 20px;
+    }
+    
+    
+    .retrieve {
+    color: white;
+    background: lightgreen;
+    text-align: center;
+    margin: 10px;
+    border-radius: 8px;
+    border: none;
+    padding: 8px 25px;
+    cursor: pointer;
+    }
+    
+  </style>
+</head>
+<body>
+
+<h1>🍪 Cookie Clicker 🍪</h1><button class="ascend">Ascend</button><button class="retrieve">retrieve cookies from XP</button>
+<button class="resetscore" id="reset">totale reset</button>
+<div id="XP">🔥XP: 0</div>
+<p id="score">cookies: 0</p>
+<p id="autoClickers">per sec: 0</p>
+
+<div class="cookie-wrapper">
+  <img id="cookie" src="https://uploads.onecompiler.io/43vqc2dpy/43vtsr4h9/Screenshot%202025-09-12%2007.48.17.png" alt="cookie">
+  <div id="effect-container"></div>
+</div>
+
+
+
+<h2>Klik-upgrades</h2>
+<button class="upgradebuttons" onclick="koopUpgrade(1, 20)">Upgrade 1 (20 cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(10, 100)">Upgrade 2 (100 cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(20, 600)">Upgrade 3 (600 cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(25, 3000)">Upgrade 4 (3000 cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(50, 6000)">Upgrade 5 (6000 cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(70, 10000)">Upgrade 6 (10000 cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(300, 50000)">Upgrade 7 (50000 cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(600, 100000)">Upgrade 8 (100000 cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(3000, 1000000)">Upgrade 9 (1M cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(6000, 2000000)">Upgrade 10 (2M cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(9000, 4000000)">Upgrade 11 (4M cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(15500, 7000000)">Upgrade 12 (7M cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(30000, 11000000)">Upgrade 13 (11M cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(67000, 50000000)">Upgrade 14 (50M cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(90000, 80000000)">Upgrade 15 (80M cookies)</button>
+<button class="upgradebuttons" onclick="koopUpgrade(110000, 100000000)">Upgrade 16 (100M cookies)</button>
+
+<h2>Autoclickers</h2>
+<button class="upgradebuttons" onclick="koopAutoClicker(1, 1000)">Autoclicker (1000 cookies)</button>
+<button class="upgradebuttons" onclick="koopAutoClicker(2, 1000)">Autoclicker +2 (1000 cookies)</button>
+<button class="upgradebuttons" onclick="koopAutoClicker(5, 2500)">Autoclicker +5 (2500 cookies)</button>
+<button class="upgradebuttons" onclick="koopAutoClicker(15, 5000)">Autoclicker +15 (5000 cookies)</button>
+<button class="upgradebuttons" onclick="koopAutoClicker(20, 7500)">Autoclicker +20 (7500 cookies)</button>
+<button class="upgradebuttons" onclick="koopAutoClicker(50, 10000)">Autoclicker +50 (10000 cookies)</button>
+<button class="upgradebuttons" onclick="koopAutoClicker(70, 20000)">Autoclicker +70 (20000 cookies)</button>
+<button class="upgradebuttons" onclick="koopAutoClicker(160, 45000)">Autoclicker +160 (45000 cookies)</button>
+<button class="upgradebuttons" onclick="koopAutoClicker(1000, 2000000)">Ultra +1000 (2M cookies)</button>
+<button class="upgradebuttons" onclick="koopAutoClicker(5000, 10000000)">Super +5000 (10M cookies)</button>
+<button class="upgradebuttons" onclick="koopAutoClicker(10000, 20000000)">Ultra Ultra +10000 (20M cookies)</button>
+<button class="upgradebuttons" onclick="koopAutoClicker(20000, 30000000)">Blue Power +20000 (30M cookies)</button>
+<button class="upgradebuttons" onclick="koopAutoClicker(30000, 40000000)">Red Power +30000 (40M cookies)</button>
+<button class="upgradebuttons" onclick="koopAutoClicker(100000, 100000000)">Rainbow Power +100000 (100M cookies)</button>
+
+<h2>Speciale upgrades</h2>
+<button class="upgradebuttons" id="buttonX2" onclick="koopClickMultiplier(2, 100000, 'buttonX2')">x2 per klik (100k cookies)</button>
+<button class="upgradebuttons" id="buttonX01" onclick="koopClickMultiplier(0.1, 10000, 'buttonX01')">x0.1 per klik (10k cookies)</button>
+<button class="upgradebuttons" id="buttonX3" onclick="koopClickMultiplier(3, 100000000, 'buttonX3')">x3 per klik (100M cookies)</button>
+<button class="upgradebuttons" id="buttonX04" onclick="koopClickMultiplier(0.2, 90000, 'buttonX04')">x0.2 per klik (90k cookies)</button>
+<button class="upgradebuttons" id="buttonX05" onclick="koopAutoClickerMultiplier(2, 10000000, 'buttonX06')">autoclicker: jump boost 2X (10M)</button>
+<button class="upgradebuttons" id="buttonX06" onclick="koopAutoClickerMultiplier(3, 100000000, 'buttonX05')">autoclicker: built different 3X (100M)</button>
+
+<script>
+/* ===== state & load ===== */
+let score = parseFloat(localStorage.getItem("mijnCookies")) || 0;
+let puntenPerKlik = parseFloat(localStorage.getItem("mijnUpgrades")) || 1;
+let autoClickers = parseInt(localStorage.getItem("mijnClickers")) || 0;
+let XPcounter = parseFloat(localStorage.getItem("mijnXP")) || 0;
+
+function saveGame() {
+  localStorage.setItem("mijnCookies", score);
+  localStorage.setItem("mijnUpgrades", puntenPerKlik);
+  localStorage.setItem("mijnClickers", autoClickers);
+  localStorage.setItem("mijnXP", XPcounter);
+}
+
+/* ===== UI updates ===== */
+function updateScore() {
+  document.getElementById('score').innerText = "cookies: " + Math.floor(score);
+  document.getElementById('autoClickers').innerText = "per sec: " + autoClickers;
+  saveGame();
+}
+function updateXPDisplay() {
+  document.getElementById('XP').innerText = "🔥XP: " + XPcounter.toFixed(2);
+  saveGame();
+}
+
+/* ===== Ascend (cookies → XP) ===== */
+function updateXP() {
+  // zet al je cookies om naar XP: 1 XP = 1.000.000 cookies (zoals jij had)
+  XPcounter += score / 1000000;
+  score = 0;
+  updateScore();
+  updateXPDisplay();
+  alert("XP + " + Math.floor(XPcounter));
+}
+
+/* ===== XP grinder: +1% per minuut ===== */
+setInterval(() => {
+  // +1% van huidige XP
+  XPcounter += XPcounter * 0.01;
+  updateXPDisplay();
+}, 60000);
+
+/* ===== Cookie click ===== */
+function verhoogScore() {
+  score += puntenPerKlik;
+  updateScore();
+
+  // floating effect
+  let effect = document.createElement("div");
+  effect.classList.add("effect");
+  effect.innerText = "+" + puntenPerKlik;
+  let container = document.getElementById("effect-container");
+  container.appendChild(effect);
+  effect.style.left = (Math.random() * 150) + "px";
+  effect.style.top = (Math.random() * 150) + "px";
+  setTimeout(() => effect.remove(), 1000);
+}
+document.getElementById("cookie").onclick = verhoogScore;
+
+/* ===== Knop handlers: beide ascend knoppen instellen ===== */
+const ascends = document.querySelectorAll(".ascend");
+if (ascends.length >= 1) ascends[0].onclick = updateXP;
+if (ascends.length >= 2) ascends[1].onclick = function() {
+  // zet XP terug om in cookies (zelfde ratio, maar hier gebruiken we floor)
+  score += Math.floor(XPcounter * 1000000);
+  XPcounter = 0;
+  updateScore();
+  updateXPDisplay();
+};
+
+/* ===== Reset knop ===== */
+document.getElementById("reset").onclick = function resetScore() {
+  score = 0;
+  puntenPerKlik = 1;
+  autoClickers = 0;
+  XPcounter = 0;
+  saveGame();
+  updateScore();
+  updateXPDisplay();
+  alert("Alles succesvol gereset!");
+};
+
+/* ===== Upgrades & autoclickers (zoals jij had) ===== */
+function koopUpgrade(niveau, prijs) {
+  if (score >= prijs) {
+    score -= prijs;
+    puntenPerKlik += niveau;
+    updateScore();
+    alert("Upgrade gekocht! Nu " + puntenPerKlik + " per klik.");
+  } else {
+    alert("Niet genoeg cookies!");
+  }
+}
+
+function koopAutoClicker(sterkte, prijs) {
+  if (score >= prijs) {
+    score -= prijs;
+    autoClickers += sterkte;
+    updateScore();
+    alert("Autoclicker gekocht! Nu " + autoClickers + " per seconde.");
+  } else {
+    alert("Niet genoeg cookies!");
+  }
+}
+
+setInterval(function() {
+  if (autoClickers > 0) {
+    score += autoClickers;
+    updateScore();
+  }
+}, 1000);
+
+function koopClickMultiplier(factor, prijs, buttonId) {
+  const btn = document.getElementById(buttonId);
+  if (score >= prijs) {
+    score -= prijs;
+    puntenPerKlik *= factor;
+    updateScore();
+    if (btn) btn.disabled = true;
+    alert("Cookies per klik x" + factor);
+  } else {
+    alert("Niet genoeg cookies!");
+  }
+}
+
+function koopAutoClickerMultiplier(factor, prijs, buttonId) {
+  const btn = document.getElementById(buttonId);
+  if (score >= prijs) {
+    score -= prijs;
+    
+    autoClickers += factor;
+    updateScore();
+    if (btn) btn.disabled = true;
+    alert("Autoclickers +" + factor);
+  } else {
+    alert("Niet genoeg cookies!");
+  }
+}
+
+/* ===== init UI ===== */
+updateScore();
+updateXPDisplay();
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
